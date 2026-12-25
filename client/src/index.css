@@ -1,0 +1,64 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  text-align: center;
+}
+
+h1 {
+  color: #0a7d4f;
+}
+
+button {
+  background: #0a7d4f;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: #0a7d4f;
+  padding: 10px 20px;
+}
+
+header h1 {
+  color: white;
+  margin: 0;
+}
+
+header input {
+  flex: 1;
+  padding: 10px;
+}
+
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  width: 200px;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.slot-box {
+  background: white;
+  max-width: 350px;
+  margin: 20px;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.slot-box select {
+  padding: 10px;
+  width: 100%;
+}
