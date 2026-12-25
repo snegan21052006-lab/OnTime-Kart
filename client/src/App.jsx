@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function ProductCard({ name, image, price, onBuy }) {
   return (
@@ -14,6 +14,14 @@ function ProductCard({ name, image, price, onBuy }) {
 function App() {
   const [count, setCount] = useState(0);
   const [slot, setSlot] = useState("");
+  const [slots, setSlots] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/slots")
+      .then((res) => res.json())
+      .then((data) => setSlots(data))
+      .catch((err) => console.log(err));
+  }, []);
 
   function handleBuy() {
     if (slot === "") {
@@ -40,10 +48,11 @@ function App() {
         <h2>Choose Delivery Slot</h2>
         <select value={slot} onChange={(e) => setSlot(e.target.value)}>
           <option value="">Select a time</option>
-          <option>9 AM - 12 PM</option>
-          <option>12 - 3 PM</option>
-          <option>3 - 6 PM</option>
-          <option>6 - 9 PM</option>
+          {slots.map((s) => (
+            <option key={s.id} value={s.time} disabled={s.booked >= s.capacity}>
+              {s.time} {s.booked >= s.capacity ? "(Full)" : ""}
+            </option>
+          ))}
         </select>
         {slot && <p>Delivery slot: {slot}</p>}
       </div>
